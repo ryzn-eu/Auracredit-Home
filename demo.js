@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), money=n=>n.toLocaleString('it-IT',{useGrouping:'always',style:'currency',currency:'EUR'}),sum=a=>a.reduce((s,x)=>s+x[1],0)
+const $=s=>document.querySelector(s), money=n=>n.toLocaleString(window.bankLocale(),{useGrouping:'always',style:'currency',currency:'EUR'}),sum=a=>a.reduce((s,x)=>s+x[1],0)
 const seed=[
 ['Cinema',-25,30,'Tempo libero'],['Supermercato',-94,26,'Spesa'],['Treno',-84,22,'Trasporti'],['Concerto',-120,18,'Tempo libero'],['Affitto',-750,10,'Casa'],['Ristorante',-80,8,'Tempo libero'],['Alimentari',-146,4,'Spesa'],['Stipendio',2050,1,'Lavoro'],
 ...[[1950,-750,-310,-78,-180],[1950,-750,-275,-96,-380]].flatMap((values,i)=>values.map((v,j)=>[['Stipendio','Affitto','Supermercato','Treno','Ristorante'][j],v,[1,7,13,20,26][j],['Lavoro','Casa','Spesa','Trasporti','Tempo libero'][j],9-i]).reverse())].map(([n,v,d,c,m=10],i)=>[n,v,d,c,m,100-i])
@@ -9,7 +9,7 @@ const current=()=>rows.filter(r=>r[4]===10),balance=()=>Math.round((1750+sum(row
 const meter=p=>`<div class="meter"><div style="width:${Math.min(100,p)}%;background:${p>100?'#cc544d':''}"></div></div>`
 const btn=(a,t,c='line')=>`<button class="${c}" data-do="${a}">${t}</button>`
 const pair=(n,v)=>`<div class="row"><span>${n}</span><b>${v}</b></div>`
-const options=a=>a.map(x=>`<option>${x}</option>`).join('')
+const options=a=>a.map(x=>`<option value="${x}">${x}</option>`).join('')
 const panel=(s,c='')=>`<div class="panel ${c}">${s}</div>`
 const grid=(a,b)=>`<div class="grid">${panel(a)}${panel(b)}</div>`
 function popup(title,body){
@@ -30,10 +30,10 @@ const flow=a=>pair('Entrate',money(sum(a.filter(r=>r[1]>0))))+pair('Uscite',mone
 const periodSelect=()=>`<select aria-label="Mese" id="period">${months.map((m,i)=>`<option value="${8+i}" ${period===8+i?'selected':''}>${m}</option>`).join('')}</select>`
 function render(i=page){
  page=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
- $('h1').textContent=i?tabs[i].textContent:'Ciao, Giulia'
+ $('h1').textContent=i?tabs[i].dataset.original:'Ciao, Giulia'
  main.getAnimations().forEach(x=>x.cancel())
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280})
- const card=`<div class="card"><strong>Horizon Bank</strong><div class="chip"></div>${active?'••••   1027':'Sospesa'}</div>`
+ const card=`<div class="card"><strong>Banca Horizon</strong><div class="chip"></div>${active?'••••   1027':'Sospesa'}</div>`
  const a=rows.filter(r=>r[4]===period)
  if(!i){
  main.innerHTML=`<div class="grid">${panel(`<div class="cap"><small>Saldo disponibile</small>${btn('mask',mask?'Mostra':'Nascondi','')}</div><h3>${mask?'••••••':money(balance())}</h3>${chart()}`,'account')}${panel(card+btn('go:2','Gestisci carta ↗'))}</div>
@@ -68,7 +68,7 @@ function spent(){return -sum(cardRows())}
 function payment(kind,j=0){
  const buy=kind==='buy',save=['save','withdraw'].includes(kind),title=({buy:'Acquisto',save:'Accantona',withdraw:'Sposta sul conto',bill:'Bolletta'})[kind]||'Bonifico'
  const people=buy?['Libreria','Bottega','Negozio online']:save?['Viaggio sul lago']:kind==='bill'?['Energia','Acqua','Gas']:names
- popup(title+' · demo',`<form id="payment"><label>${save?'Obiettivo':'Destinatario'}<select id="who">${options(people)}</select></label>
+ popup(title+' · Demo',`<form id="payment"><label>${save?'Obiettivo':'Destinatario'}<select id="who">${options(people)}</select></label>
  <label>Importo in euro<input type="number" step=".01" min=".01" max="1000000" required id="amount" value="50"></label>
  ${people===names?'<label>Esecuzione<select id="when">'+options(['Subito','5 novembre','15 novembre','25 novembre'])+'</select></label>':''}
  <p>Disponibile ${money(kind==='withdraw'?saved:balance())}</p><p role="alert"></p><button class="btn">Controlla i dati</button></form>`)
@@ -127,7 +127,7 @@ document.onclick=e=>{
  if(action==='paper')window.print()
  if(action==='csv'){
  const a=document.createElement('a')
- a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('Data;Voce;Categoria;Euro;Riferimento\n'+selection().map(([n,v,d,c,m,k])=>[d+'/'+m+'/2027',n,c,v.toFixed(2).replace('.',','),'DEMO-'+k].join(';')).join('\n'))
+ a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(['Data','Voce','Categoria','Euro','Riferimento'].map(window.tr).join(';')+'\n'+selection().map(([n,v,d,c,m,k])=>[d+'/'+m+'/2027',window.tr(n),window.tr(c),v.toFixed(2).replace('.',','),'DEMO-'+k].join(';')).join('\n'))
  a.download='Demo-Horizon-'+period+'.csv';a.click()
  }
  if(action==='reset'){
@@ -137,5 +137,5 @@ document.onclick=e=>{
  rows=seed.slice();id=101;active=online=true;monthly=150;saved=450;limit=1200;scheduled=[];log=[];period=10;mask=false;budget.splice(0,5,900,350,150,300,500);modal.close();render(0)
  }
 }
-tabs.forEach((b,j)=>b.onclick=()=>{render(j);window.scrollTo({top:0,behavior:'instant'});b.scrollIntoView({block:'nearest',inline:'nearest'})})
+tabs.forEach(b=>b.dataset.original=b.textContent);tabs.forEach((b,j)=>b.onclick=()=>{render(j);window.scrollTo({top:0,behavior:'instant'});b.scrollIntoView({block:'nearest',inline:'nearest'})})
 render()

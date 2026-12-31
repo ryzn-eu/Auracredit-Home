@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), money=n=>n.toLocaleString('it-IT',{useGrouping:'always',style:'currency',currency:'EUR'})
+const $=s=>document.querySelector(s), money=n=>n.toLocaleString(window.bankLocale(),{useGrouping:'always',style:'currency',currency:'EUR'})
 const deadline=Date.parse('2027-10-27T00:00:00+02:00')
 function tick(){
  let t=Math.ceil((deadline-Date.now())/1000)
@@ -55,7 +55,7 @@ choice('#goals',i=>{inputs.forEach((x,j)=>x.value=goals[i][j]);calc()})
 $('#inputs').oninput=calc
 const topics={
  saldo:['Saldo e movimenti','Il saldo iniziale di agosto è di 1.750 €. Al saldo iniziale aggiungiamo le entrate e sottraiamo le uscite. Il risultato diventa il saldo iniziale del mese successivo.','Il filtro aggiorna il totale della selezione. Il saldo di fine mese considera sempre tutti i movimenti. Nella demo non ci sono pagamenti in attesa.'],
- trasparenza:['Trasparenza','La gestione del conto è prevista in capo al fondo finanziario Horizon Capital. Questa anteprima non documenta autorizzazioni bancarie, la custodia dei fondi o la copertura di un sistema di garanzia.','Canoni, commissioni, limiti, requisiti e procedure di reclamo non sono ancora pubblicati. I valori mostrati sono esempi. Prima di ogni adesione consulta i documenti contrattuali e verifica il soggetto autorizzato sui registri ufficiali.'],
+ trasparenza:['Trasparenza','La gestione del conto è prevista in capo al fondo finanziario Horizon Capital Found. Questa anteprima non documenta autorizzazioni bancarie, la custodia dei fondi o la copertura di un sistema di garanzia.','Canoni, commissioni, limiti, requisiti e procedure di reclamo non sono ancora pubblicati. I valori mostrati sono esempi. Prima di ogni adesione consulta i documenti contrattuali e verifica il soggetto autorizzato sui registri ufficiali.'],
  privacy:['Privacy della demo','I valori del simulatore e le scelte nella demo restano nella memoria della pagina. Vengono azzerati al ricaricamento. Questo sito non usa cookie di profilazione né moduli per raccogliere credenziali.','Se il sito è ospitato su GitHub Pages, il gestore può trattare dati tecnici di connessione, incluso il tuo indirizzo IP. Tutti i caratteri e le immagini sono ospitati sul sito.'],
  sms:['Messaggi con link','Un avviso di conto bloccato può indurti ad aprire una pagina falsa. Anche il nome del mittente può essere falsificato.','Evita il link. Apri direttamente l’app del tuo intermediario o digita il suo indirizzo ufficiale. Se hai inserito dati su un sito sospetto, contattalo subito tramite un canale verificato.'],
  telefono:['Chiamate inattese','Un numero familiare sul display non prova chi stia chiamando. Non comunicare PIN o codici temporanei e non installare software di controllo remoto.','Chiudi la chiamata e usa il numero indicato sulla tua carta o sul sito ufficiale. Spiega cosa è successo prima di autorizzare qualsiasi operazione.'],
@@ -71,14 +71,14 @@ document.querySelectorAll('.quiz button').forEach((b,i)=>b.onclick=()=>$('#answe
 const questions=[
 ['Quando è previsto il lancio?','Il 27 ottobre 2027. Il conto alla rovescia termina alle 00:00, ora italiana. Il promemoria non attiva servizi né apre un conto.'],
 ['Posso già registrarmi o richiedere la carta?','No. Questa è una presentazione pubblica del progetto. Non chiediamo documenti, anticipi o codici di accesso.'],
-['Chi gestirà il conto?','Il progetto indica il fondo finanziario Horizon Capital per la gestione del conto. Ulteriori dettagli nella sezione Trasparenza.'],
+['Chi gestirà il conto?','Il progetto indica il fondo finanziario Horizon Capital Found per la gestione del conto. Ulteriori dettagli nella sezione Trasparenza.'],
 ['Quanto costerà il servizio?','Canoni, commissioni e condizioni non sono ancora definiti pubblicamente. Limiti e importi della demo sono illustrativi.'],
 ['Come provo l’home banking?','Apri la demo e scegli una schermata. Puoi cambiare mese, filtrare i movimenti o simulare la sospensione della carta. Non servono credenziali.'],
 ['Posso trasferire denaro o investire?','No. Non ci sono bonifici reali, depositi o strumenti di investimento. Il simulatore somma i versamenti e non prevede rendimenti.'],
 ['Come vengono salvate le mie scelte?','Le simulazioni restano nella pagina. Ricaricala per ripristinare i dati iniziali.'],
 ['Ho ricevuto una richiesta di pagamento. Cosa faccio?','Non pagare e non condividere dati. Se hai già trasferito denaro, contatta immediatamente il tuo intermediario tramite i suoi canali ufficiali.']]
 function search(){
- $('#faq').innerHTML=questions.filter(q=>q.join(' ').toLowerCase().includes($('#search').value.toLowerCase().trim())).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')||'Nessun risultato. Prova con “conto” o “carta”.'
+ $('#faq').innerHTML=questions.filter(q=>q.map(window.tr).join(' ').toLowerCase().includes($('#search').value.toLowerCase().trim())).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')||'Nessun risultato. Prova con “conto” o “carta”.'
 }
 $('#search').oninput=search;search()
 let screenIndex=0,phone=matchMedia('(max-width:760px)').matches
@@ -112,6 +112,7 @@ function fields(el,out,labels,defaults,calculate){
  box.oninput=update;update()
 }
 choice('#loanType',i=>{
+ $('#loanArt').src=window.photo(['casa','milano','industria'][i])
  $('#loanIntro').textContent=['Per l’acquisto di casa, sottrai l’anticipo dal prezzo e inserisci la quota da finanziare.','Per una spesa personale, confronta l’effetto della durata sulla rata e sugli interessi.','Per un nuovo impianto, confronta le rate con il margine aggiuntivo atteso.'][i]
  fields('#loanFields','#quote',['Capitale (€)','Durata in anni (1–40)','TAN ipotetico (%)'],[[180000,25,3.5],[15000,5,6],[350000,8,4.5]][i],(p,y,t)=>{
  if(!p||!Number.isInteger(y)||!y||y>40||t>100)return ''
@@ -126,9 +127,9 @@ choice('#loanType',i=>{
  })
 })
 const business=[
- ['industria','Fido di cassa','Una linea di credito può coprire lo scarto fra incassi e pagamenti. Calcola gli interessi sull’importo utilizzato a saldo costante, su base 365 giorni e senza commissioni.',['Fido accordato (€)','Quota utilizzata (€)','Giorni di utilizzo','Tasso annuo (%)'],[100000,35000,60,5],(f,v,d,t)=>v>f||!f||!Number.isInteger(d)||t>100?'':detail('Margine disponibile',money(f-v))+detail('Interessi stimati',money(v*t*d/36500))],
- ['industria','Investimenti aziendali','Confronta il costo di un impianto con il flusso di cassa netto annuo che può generare. Il tempo di recupero semplice non considera il costo del capitale o il valore residuo.',['Costo iniziale (€)','Capitale proprio (€)','Flusso netto annuo (€)'],[750000,200000,125000],(c,e,f)=>!c||e>c?'':detail('Capitale da reperire',money(c-e))+detail('Recupero investimento',f?(c/f).toLocaleString('it-IT',{maximumFractionDigits:2})+' anni':'Non raggiunto')],
- ['manager','Cessione di diritti aziendali','Crediti commerciali, marchi e royalties hanno regole diverse. Verifica titolarità, vincoli alla cessione, durata e chi sopporta il mancato pagamento. L’esempio riguarda solo l’anticipo su crediti commerciali.',['Crediti nominali (€)','Quota anticipata (%)','Costi stimati (€)'],[240000,80,3600],(v,q,c)=>!v||q>100||c>v*q/100?'':detail('Anticipo netto',money(v*q/100-c))+detail('Quota non anticipata',money(v*(1-q/100)))],
+ ['cassa','Credito per la liquidità aziendale','Una linea di credito può coprire lo scarto fra incassi e pagamenti. Calcola gli interessi sull’importo utilizzato a saldo costante, su base 365 giorni e senza commissioni.',['Fido accordato (€)','Quota utilizzata (€)','Giorni di utilizzo','Tasso annuo (%)'],[100000,35000,60,5],(f,v,d,t)=>v>f||!f||!Number.isInteger(d)||t>100?'':detail('Margine disponibile',money(f-v))+detail('Interessi stimati',money(v*t*d/36500))],
+ ['industria','Investimenti aziendali','Confronta il costo di un impianto con il flusso di cassa netto annuo che può generare. Il tempo di recupero semplice non considera il costo del capitale o il valore residuo.',['Costo iniziale (€)','Capitale proprio (€)','Flusso netto annuo (€)'],[750000,200000,125000],(c,e,f)=>!c||e>c?'':detail('Capitale da reperire',money(c-e))+detail('Recupero investimento',f?(c/f).toLocaleString(window.bankLocale(),{maximumFractionDigits:2})+' anni':'Non raggiunto')],
+ ['diritti','Cessione di diritti aziendali','Crediti commerciali, marchi e royalties hanno regole diverse. Verifica titolarità, vincoli alla cessione, durata e chi sopporta il mancato pagamento. L’esempio riguarda solo l’anticipo su crediti commerciali.',['Crediti nominali (€)','Quota anticipata (%)','Costi stimati (€)'],[240000,80,3600],(v,q,c)=>!v||q>100||c>v*q/100?'':detail('Anticipo netto',money(v*q/100-c))+detail('Quota non anticipata',money(v*(1-q/100)))],
  ['manager','Risanamento e continuità','Se la liquidità è a rischio, stima il fabbisogno su tredici settimane. L’esempio assume flussi settimanali costanti e una scadenza straordinaria alla quarta settimana. Non presume l’intervento di un fondo.',['Liquidità iniziale (€)','Incassi settimanali (€)','Uscite settimanali (€)','Scadenza extra (€)'],[120000,38000,45000,50000],(c,e,u,x)=>{
  const cash=Array.from({length:13},(_,j)=>c+(j+1)*(e-u)-(j>=3?x:0)),first=cash.findIndex(v=>v<0)
  return detail('Prima settimana in rosso',first<0?'Nessuna':first+1)+detail('Deficit massimo',money(Math.max(0,-Math.min(...cash))))+'<details><summary>Piano a 13 settimane</summary>'+cash.map((v,j)=>detail('Settimana '+(j+1),money(v))).join('')+'</details>'
@@ -136,7 +137,7 @@ const business=[
 ]
 choice('#businessNav',i=>{
  const [image,title,text,labels,defaults,fn]=business[i]
- $('#businessTitle').textContent=title;$('#businessText').textContent=text;$('#businessPic').src=image+'.webp'
+ $('#businessTitle').textContent=title;$('#businessText').textContent=text;$('#businessPic').src=window.photo(image)
  fields('#businessFields','#businessResult',labels,defaults,fn)
 })
 fields('#bigFields','#bigResult',['Debito richiesto (> 1.000)','Mezzi propri','Cassa annua per il debito','Rimborso annuo con interessi'],[1400,600,165,125],(d,e,f,r)=>{
