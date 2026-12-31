@@ -1,3 +1,86 @@
-body{background:#f4f4fb}main{display:grid;grid-template-columns:20% 1fr;gap:4%;padding:48px 0}aside{padding-top:2px}aside p{font-size:14px}#tabs{display:grid;gap:6px;margin:32px 0}#tabs button{font-weight:550;padding:14px 20px;text-align:left;border-radius:14px}#tabs [aria-pressed=true]{background:#e2defc;color:#4f36c2}h1{font-size:46px;margin:16px 0 30px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}.panel{padding:27px;border-radius:22px;min-width:0}.account{background:linear-gradient(130deg,#171735,#3c357d);color:white}.account h3{font-size:44px;margin:10px 0}.account svg{display:block;width:100%;margin:16px 0 0}.account small{color:#e8e4ff}.card{width:100%;margin:0 0 25px;font-size:21px}.panel h3{font-size:25px;margin-bottom:12px}.account h3{font-size:42px}.row{padding:14px 0}.row:last-child{border:0}.full{margin-top:20px}.meter{height:11px;background:#e6e5f4;border-radius:8px;overflow:hidden;margin:12px 0}.meter div{height:100%;background:#745de4}.panel p{font-size:16px;margin:10px 0 16px}.panel button{font-size:15px}.panel .line{margin-top:10px}.panel .row span{color:#696984;font-size:14px}section{min-width:0}input[type=search]{margin:12px 0}.panel .btn{width:100%}
-@media(max-width:850px){main{display:block;padding:18px 0}aside p,aside small{display:none}#tabs{display:flex;margin:0 0 25px;justify-content:space-between;gap:0}#tabs button{padding:10px 6px;font-size:13px}.grid{grid-template-columns:100%}.panel{padding:19px}h1{font-size:35px}.bar>a:last-child{font-size:13px}.account h3{font-size:36px}.wrap{width:92%}}
-.cap,.shortcut{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cap h3{margin:0}.cap button{font-weight:600}.panel.account{background:radial-gradient(ellipse at 115% -25%,#8979ff,transparent 65%),#151537}.account button:hover{color:#eee}.movement{display:flex;width:100%;text-align:left;align-items:center;padding:11px 0}.movement strong{background:#eeebff;border-radius:14px;padding:10px 15px;color:#6144ce}.movement b{margin-left:auto}.movement:hover{transform:translateX(4px)}.shortcut{margin:20px auto;background:#fff;border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(6,1fr)}.shortcut b{display:block;font-size:23px;color:#634bd5}.shortcut button{font-size:14px;padding:8px 0;border-radius:16px}.shortcut button:hover{background:#efebff;transform:translateY(-3px)}.chart circle{opacity:0;fill:white}.chart circle.on{opacity:1}.chart polyline{stroke-dasharray:900;animation:draw 1.4s ease-out}.meter div{transform-origin:left;animation:expand .7s}#tip{font-size:14px;color:#eeecff}.lake{background:linear-gradient(90deg,#091531bd,#08091d55),url(lago.webp) center/cover;padding:24px;color:white;border-radius:20px;margin-bottom:20px}.lake small{color:white;margin-bottom:40px}.lake .meter{background:#fff8}#modal h3{margin:18px 0}#modal label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}#modal select{max-width:60%}#modal p[role]{color:#a12727}#modal>.line:first-child{float:right;margin-bottom:20px}#modal h3{clear:both}.panel .row span{color:#53506a}.grid>.panel{overflow:hidden}.panel .card{min-height:145px}.row b{white-space:normal;text-align:right}.panel.account .row span{color:#fff}.account svg{max-height:155px}.card{transform-style:preserve-3d}.card:hover{transform:perspective(700px) rotateY(-7deg) rotateX(5deg)}@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes expand{from{transform:scaleX(0)}}@media(max-width:850px){#tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0}#tabs button{text-align:center;padding:9px 0;font-size:12px}aside>.line{margin-bottom:16px;font-size:12px}.shortcut{grid-template-columns:repeat(3,1fr)}.panel .row span{font-size:12px}.movement strong{padding:7px 10px}.panel select{padding:9px}#modal label{flex-wrap:wrap}.panel.account h3{font-size:32px}}@media print{body>header,main,dialog>.line{display:none!important}dialog[open]{position:static;max-height:none;overflow:visible;width:100%;box-shadow:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bank main{display:grid;grid-template-columns:18% minmax(0,1fr);gap:4%;padding:48px 0}
+.bank aside{position:sticky;top:118px;align-self:start}
+.bank aside p,.bank .panel p{font-size:15px}
+.bank .bar>a:last-child{font-size:14px;font-weight:600}
+.bank h1{font-size:clamp(34px,4vw,55px);margin:10px 0 25px}
+#tabs{display:grid;gap:4px;margin:25px 0}
+#tabs button{padding:12px 16px;text-align:start;border-radius:20px;font-weight:570}
+#tabs button:hover,.shortcut button:hover{background:var(--tint)}
+#tabs button[aria-pressed=true]{background:var(--active);color:var(--on)}
+.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:20px}
+.bank .panel{padding:clamp(19px,2vw,30px);border-radius:26px}
+.bank .panel h3{font-size:24px;margin:0 0 10px}
+.bank .account{background:radial-gradient(ellipse at 115% -25%,#7462d6,transparent 65%),linear-gradient(130deg,#171637,#322667);color:white}
+.account small,.account button,.lake small{color:white}
+.account button{text-decoration:underline;text-underline-offset:4px}
+.bank .account h3{font-size:clamp(28px,3vw,45px);margin:16px 0}
+.bank .card{margin-bottom:20px;min-height:145px}
+.bank .card:hover{transform:perspective(750px) rotateY(-6deg) rotateX(5deg)}
+.bank .row{padding-block:13px;font-size:15px}
+.bank .panel .btn{width:100%}
+.bank .panel .line{margin-top:8px}
+.bank .panel .row span{color:var(--muted);font-size:14px}
+.bank .panel input[type=search]{margin:14px 0}
+.bank .panel select{font-size:14px}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cap button{font-weight:600}
+.shortcut{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:12px;margin:20px auto}
+.shortcut button{font-size:14px;font-weight:560;border-radius:17px;padding:10px 4px}
+.shortcut button:hover{transform:translateY(-3px)}
+.shortcut b{display:block;color:var(--accent);font-size:23px}
+.full{margin-top:20px}
+.movement{display:flex;width:100%;text-align:start;align-items:center}
+.movement strong{background:var(--tint);border-radius:15px;color:var(--accent);text-align:center;flex:none;width:39px;padding:10px 0}
+.movement b{margin-inline-start:auto}
+.movement:hover{transform:translateX(3px)}
+.meter{height:10px;border-radius:6px;background:var(--tint);overflow:hidden;margin:12px 0}
+.meter div{height:100%;background:#745de4;animation:expand .6s;transform-origin:left}
+.chart{width:100%;display:block;max-height:162px;margin:18px 0 0;cursor:crosshair}
+.chart circle{opacity:0;fill:white}.chart circle.on{opacity:1}
+.chart polyline{stroke-dasharray:900;animation:draw 1.2s ease-out}
+#tip{font-size:14px;color:#eeecff;min-height:22px}
+.lake{background:linear-gradient(90deg,#091531dc,#08091d55),url(lago.webp) center/cover;padding:24px;color:white;border-radius:20px;margin-bottom:20px}
+.lake small{margin-bottom:40px}.lake .meter{background:#fffa}
+.bank .illustration{aspect-ratio:2.5;object-fit:cover;border-radius:17px;margin-bottom:20px;width:100%}
+#modal h3{margin:18px 0}
+#modal label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+#modal select{max-width:60%}
+#modal p[role]{color:var(--warn)}
+#modal>.line:first-child{float:inline-end;margin-bottom:10px}
+#modal .btn{margin-top:15px}
+.embedded .bank header,.embedded .bank aside{display:none}
+.embedded .bank main{display:block;width:94%;padding:24px 0}
+.embedded .bank h1{font-size:32px}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes expand{from{transform:scaleX(0)}}
+@media(max-width:970px){
+ .bank main{display:block;padding:18px 0}
+ .bank aside{position:static}.bank aside p,.bank aside small{display:none}
+ #tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0}
+ #tabs button{padding:10px 3px;text-align:center;font-size:13px;border-radius:13px}
+ .bank aside .line{margin-bottom:12px;font-size:13px}
+ .bank .bar{flex-wrap:wrap;justify-content:space-between;border-radius:24px}
+ .bank .bar>a:last-child{font-size:13px}
+}
+@media(max-width:720px){
+ .grid{grid-template-columns:100%;gap:14px}
+ .bank .panel{padding:18px;border-radius:20px}
+ .bank .panel h3{font-size:21px}
+ .bank .account h3{font-size:30px}
+ .bank .row{gap:7px;font-size:14px}
+ .shortcut{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:4px}
+ .shortcut button{font-size:13px}
+ .bank .panel .row span{font-size:12px}
+ .bank .panel select{padding:9px}
+ .bank .card{max-width:420px;margin-inline:auto}
+ #modal label{flex-wrap:wrap}
+ .embedded .bank main{padding-block:14px}
+ .embedded .bank .panel{padding:15px}
+ .embedded .bank .row{font-size:13px}
+ .movement strong{width:32px;padding:6px 0}
+ .bank .bar>a:last-child{margin-inline-start:auto;padding:2px 6px}
+}
+@media print{
+ .bank header,.bank main,dialog button.line,dialog::backdrop{display:none!important}
+ .bank dialog[open]{position:static;max-height:none;overflow:visible;width:100%;box-shadow:none;background:white;color:black}
+}

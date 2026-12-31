@@ -17,14 +17,16 @@ function popup(title,body){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
+const shortMonth=m=>new Intl.DateTimeFormat(bankLocale(),{month:'short'}).format(new Date(2027,m-1,15))
 function list(a){
- return a.map(([name,v,d,c,m,k])=>`<button class="row movement" data-do="detail:${k}"><strong>${name[0]}</strong><div>${name}<br><span>${d} ${months[m-8].slice(0,3)} · ${c}</span></div><b class="${v>0?'plus':''}">${v>0?'+':''}${money(v)} ›</b></button>`).join('')||'<p>Nessun movimento trovato.</p>'
+ return a.map(([name,v,d,c,m,k])=>`<button class="row movement" data-do="detail:${k}"><strong>${name[0]}</strong><div>${name}<br><span>${d} ${shortMonth(m)} · ${c}</span></div><b class="${v>0?'plus':''}">${v>0?'+':''}${money(v)} ›</b></button>`).join('')||'<p>Nessun movimento trovato.</p>'
 }
 function chart(){
- const points=Array.from({length:31},(_,i)=>2831+sum(current().filter(r=>r[2]<=i+1)))
+ const opening=1750+sum(rows.filter(r=>r[4]<10))
+ const points=Array.from({length:31},(_,i)=>opening+sum(current().filter(r=>r[2]<=i+1)))
  const min=Math.min(...points),max=Math.max(...points)
  const line=points.map((v,i)=>[i*12,102-92*(v-min)/(max-min||1)])
- return `<svg class="chart" viewBox="-5 0 370 115" aria-label="Saldo giornaliero di ottobre"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#b39bff" stop-opacity=".6"/><stop offset="1" stop-color="#ab9aff" stop-opacity="0"/></linearGradient></defs><path fill="url(#a)" d="M${line.join(' L')}V115H0Z"/><polyline points="${line.join(' ')}" fill="none" stroke="#beaaff" stroke-width="3"/>${line.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" data-tip="${i+1} ottobre · ${money(points[i])}"/>`).join('')}</svg><div id="tip">1 ott &nbsp; ───── &nbsp; 31 ott</div>`
+ return `<svg class="chart" viewBox="-5 0 370 115" aria-label="Saldo giornaliero di ottobre"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#b39bff" stop-opacity=".6"/><stop offset="1" stop-color="#ab9aff" stop-opacity="0"/></linearGradient></defs><path fill="url(#a)" d="M${line.join(' L')}V115H0Z"/><polyline points="${line.join(' ')}" fill="none" stroke="#beaaff" stroke-width="3"/>${line.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" data-tip="${i+1} ottobre · ${money(points[i])}"/>`).join('')}</svg><div id="tip">1 ott ───── 31 ott</div>`
 }
 const flow=a=>pair('Entrate',money(sum(a.filter(r=>r[1]>0))))+pair('Uscite',money(-sum(a.filter(r=>r[1]<0))))+pair('Variazione',money(sum(a)))
 const periodSelect=()=>`<select aria-label="Mese" id="period">${months.map((m,i)=>`<option value="${8+i}" ${period===8+i?'selected':''}>${m}</option>`).join('')}</select>`
@@ -36,10 +38,10 @@ function render(i=page){
  const card=`<div class="card"><strong>Banca Horizon</strong><div class="chip"></div>${active?'••••   1027':'Sospesa'}</div>`
  const a=rows.filter(r=>r[4]===period)
  if(!i){
- main.innerHTML=`<div class="grid">${panel(`<div class="cap"><small>Saldo disponibile</small>${btn('mask',mask?'Mostra':'Nascondi','')}</div><h3>${mask?'••••••':money(balance())}</h3>${chart()}`,'account')}${panel(card+btn('go:2','Gestisci carta ↗'))}</div>
+ main.innerHTML=`<div class="grid">${panel(`<div class="cap"><small>Saldo disponibile</small>${btn('mask',mask?'Mostra':'Nascondi','')}</div><h3>${mask?'••••••':money(balance())}</h3>${mask?'':chart()}`,'account')}${panel(card+btn('go:2','Gestisci carta ↗'))}</div>
  <div class="shortcut">${[['send','↗','Bonifico'],['buy','▣','Acquisto'],['save','＋','Accantona'],['go:5','◔','Analisi'],['go:6','◷','Scadenze'],['go:7','⇩','Estratto']].map(([action,s,t])=>btn(action,'<b>'+s+'</b>'+t,'')).join('')}</div>
  ${grid('<div class="cap"><h3>Ultimi movimenti</h3>'+btn('go:1','Tutti ↗','')+'</div>'+list(rows.slice(0,4)),'<h3>Bilancio di ottobre</h3>'+flow(current())+btn('go:5','Esplora le spese ↗'))}`
- $('.chart').onpointermove=e=>{const box=$('.chart').getBoundingClientRect(),n=Math.max(0,Math.min(30,Math.round((e.clientX-box.left)/box.width*30)));const dot=$('.chart').querySelectorAll('circle')[n];$('#tip').textContent=dot.dataset.tip;$('.chart .on')?.classList.remove('on');dot.classList.add('on')}
+ if(!mask)$('.chart').onpointermove=e=>{const box=$('.chart').getBoundingClientRect(),n=Math.max(0,Math.min(30,Math.round((e.clientX-box.left)/box.width*30)));const dot=$('.chart').querySelectorAll('circle')[n];$('#tip').textContent=dot.dataset.tip;$('.chart .on')?.classList.remove('on');dot.classList.add('on')}
  }
  if(i===1){
  main.innerHTML=panel(`<div class="cap">${periodSelect()}<select aria-label="Tipo" id="type">${options(['Tutti','Entrate','Uscite'])}</select>${btn('csv','CSV ↓')}</div><input id="query" type="search" placeholder="Cerca per nome o categoria" aria-label="Ricerca"><div id="matches"></div>`)
@@ -61,8 +63,11 @@ function render(i=page){
  if(i===6)main.innerHTML=grid('<h3>Novembre 2027</h3><p>I pagamenti in agenda non modificano il saldo. Puoi anticiparli o annullarli.</p>'+btn('future','Programma un bonifico','btn')+pair('Saldo dopo le scadenze',money(balance()-scheduled.reduce((s,x)=>s+x.v,0))),'<h3>In programma</h3>'+(scheduled.map((x,j)=>pair(x.day+' nov · '+x.name,money(x.v))+btn('pay:'+j,'Esegui ora')+' · '+btn('cancel:'+j,'Annulla')).join('')||'<p>Nessun pagamento programmato.</p>'))
  if(i===7)main.innerHTML=grid('<h3>Estratto conto demo</h3>'+periodSelect()+flow(a)+btn('csv','Scarica CSV','btn')+btn('print','Visualizza e stampa ↗'),'<h3>Registro attività</h3><p>Solo modifiche effettuate in questa sessione.</p>'+(log.join('<hr>')||'Nessuna variazione.')+'<br>'+btn('reset','Ripristina demo'))
  if($('#period'))$('#period').onchange=e=>{period=+e.target.value;render()}
+ const art={4:'pagamenti',5:'credito',6:'data'}
+ if(art[i]) main.querySelector('.panel').insertAdjacentHTML('afterbegin','<img class="illustration" alt="" src="visual/'+art[i]+'.webp">')
+ if(embedded)parent.postMessage({hb:true,screen:i},targetOrigin)
 }
-function selection(){const t=$('#type')?.selectedIndex,q=$('#query')?.value.toLowerCase().trim()||'';return rows.filter(r=>r[4]===period&&(!t||(t===1)===(r[1]>0))&&(r[0]+' '+r[3]).toLowerCase().includes(q))}
+function selection(){const t=$('#type')?.selectedIndex,q=$('#query')?.value.toLowerCase().trim()||'';return rows.filter(r=>r[4]===period&&(!t||(t===1)===(r[1]>0))&&[r[0],r[3],tr(r[0]),tr(r[3])].join(' ').toLowerCase().includes(q))}
 function cardRows(){return current().filter(r=>['Spesa','Trasporti','Tempo libero'].includes(r[3]))}
 function spent(){return -sum(cardRows())}
 function payment(kind,j=0){
@@ -79,7 +84,7 @@ function payment(kind,j=0){
  const name=$('#who').value,v=+$('#amount').value,day=parseInt($('#when')?.value)||0
  let error=''
  if(buy&&(!active||(!online&&name==='Negozio online')))error='Acquisto bloccato dalle impostazioni della carta.'
- else if(buy&&spent()+v>limit)error='Limite mensile superato.'
+ else if(buy&&Math.round((spent()+v)*100)>limit*100)error='Limite mensile superato.'
  else if(kind==='save'&&Math.round((saved+v)*100)>180000)error='La somma supera il traguardo.'
  else if(!day&&v>(kind==='withdraw'?saved:balance()))error='Disponibilità insufficiente.'
  if(error){$('#payment p[role]').textContent=error;return}
@@ -91,7 +96,7 @@ function confirmTx(tx,index=-1){
  const {name,v,day,cat,kind}=tx
  const incoming=kind==='withdraw'
  if(!day&&!incoming&&v>balance())return popup('Saldo insufficiente','<p>Il pagamento resta in agenda.</p>')
- popup('Verifica la simulazione',pair(cat,name)+pair('Importo',money(v))+pair('Data',day?day+' novembre':'31 ottobre')+pair('Saldo dopo l’operazione',money(balance()+(incoming?v:-v)))+'<p>Operazione dimostrativa, senza trasferimento reale.</p>'+btn('ok','Conferma simulazione','btn'))
+ popup('Verifica la simulazione',pair(cat,name)+pair('Importo',money(v))+pair('Data',day?day+' novembre':'31 ottobre')+(day?pair('Saldo dopo le scadenze',money(balance()-v-scheduled.reduce((s,x)=>s+x.v,0))):pair('Saldo dopo l’operazione',money(balance()+(incoming?v:-v))))+'<p>Operazione dimostrativa, senza trasferimento reale.</p>'+btn('ok','Conferma simulazione','btn'))
  $('#modal .btn').onclick=()=>{
  if(day){scheduled.push(tx);scheduled.sort((a,b)=>a.day-b.day)}
  else{
@@ -137,5 +142,20 @@ document.onclick=e=>{
  rows=seed.slice();id=101;active=online=true;monthly=150;saved=450;limit=1200;scheduled=[];log=[];period=10;mask=false;budget.splice(0,5,900,350,150,300,500);modal.close();render(0)
  }
 }
-tabs.forEach(b=>b.dataset.original=b.textContent);tabs.forEach((b,j)=>b.onclick=()=>{render(j);window.scrollTo({top:0,behavior:'instant'});b.scrollIntoView({block:'nearest',inline:'nearest'})})
-render()
+tabs.forEach(b=>b.dataset.original=b.textContent);tabs.forEach((b,j)=>b.onclick=()=>{render(j);window.scrollTo({top:0,behavior:'instant'});if(!embedded)b.scrollIntoView({block:'nearest',inline:'nearest'})})
+const embedded=parent!==window && new URLSearchParams(location.search).has('preview')
+const targetOrigin=location.protocol==='file:'?'*':location.origin
+const validScreen=n=>Number.isInteger(n)&&n>=0&&n<tabs.length
+addEventListener('message',e=>{
+ if(!embedded||e.source!==parent||(targetOrigin!=='*'&&e.origin!==targetOrigin)||!e.data?.hb||!validScreen(e.data.screen))return
+ modal.close()
+ render(e.data.screen)
+ window.scrollTo({top:0,behavior:'instant'})
+})
+addEventListener('banklanguage',()=>{
+ const query=$('#query')?.value,type=$('#type')?.selectedIndex
+ render()
+ if($('#query')){$('#query').value=query||'';$('#type').selectedIndex=type||0;$('#query').oninput()}
+})
+const initial=Number(new URLSearchParams(location.search).get('screen'))
+render(validScreen(initial)?initial:0)

@@ -1,71 +1,104 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banca Horizon · Anteprima del conto digitale</title>
-<meta name="description" content="Scopri in anteprima il progetto Banca Horizon, con gestione del conto affidata a Horizon Capital Found. Lancio previsto il 27 ottobre 2027.">
-<link rel="icon" href="horizon.webp"><link rel="preload" href="dm.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><link rel="stylesheet" href="design.css"><script src="messages.js"></script><script src="locale.js"></script></head>
+<meta property="og:image" content="https://bancahorizon.it/luce.webp"><meta property="og:title" content="Banca Horizon"><meta name="description" content="Scopri in anteprima il progetto Banca Horizon, con gestione del conto prevista tramite Horizon Capital Found. Lancio previsto il 27 ottobre 2027.">
+<link rel="icon" href="horizon.webp"><link rel="preload" href="dm.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=2710"><link rel="stylesheet" href="design.css?v=2710"><script defer src="messages.js"></script><script defer src="bank-terms.js?v=2710"></script><script defer src="locale.js?v=2710"></script><script defer src="app.js?v=2710"></script></head>
 <body id="inizio">
 <header><div class="wrap bar"><a class="brand" href="#inizio"><img src="horizon.webp" width="36" height="32" alt="">Banca Horizon</a>
-<nav id="nav"><a href="#app">Privati</a><a href="#finanziamenti">Finanziamenti</a><a href="#business">Business</a><a href="#miliardo">Oltre 1 mld</a><a href="#gestione">Horizon Capital</a><a href="#supporto">Aiuto</a></nav>
-<div class="prefs" translate="no"><button type="button" id="theme" aria-label="Tema scuro">◐</button><label class="picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><b id="chosen">IT</b>⌄<select id="language" aria-label="Lingua"></select></label></div><a class="btn" href="demo.html">Area demo <span>↗</span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></header>
-<main><div class="rail"><a href="#conto">Conto</a><a href="#carte">Carte</a><a href="#risparmio">Risparmio</a><a href="#sicurezza">Sicurezza</a><a href="#lancio">27 ottobre 2027</a></div>
-<section id="cover">
-<div class="slide active"><img src="lago.webp" alt="Il lago di Como al tramonto"><div class="wrap"><small>Banca Horizon &nbsp; / &nbsp; Anteprima</small><h1>I tuoi progetti.<br><em>Un nuovo orizzonte.</em></h1><p>Dalla prima spesa del mese al prossimo viaggio. Esplora il conto digitale con dati di esempio.</p><a class="btn" href="demo.html">Prova il conto <span>↗</span></a></div></div>
-<div class="slide" inert><img src="industria.webp" alt="Officina di produzione di mobili"><div class="wrap"><small>Horizon Business</small><h1><em>La prossima linea produttiva.</em></h1><p>Studia il fabbisogno di cassa e il capitale necessario per ampliare la tua impresa.</p><a class="btn" href="#business">Esplora Business ↗</a></div></div>
-<div class="slide" inert><img src="ponte.webp" alt="Ponte sul mare"><div class="wrap"><small>Grandi operazioni</small><h1><em>Infrastrutture su larga scala.</em></h1><p>Costruisci uno scenario di finanziamento superiore a un miliardo di euro.</p><a class="btn" href="#miliardo">Esplora il progetto ↗</a></div></div>
-<div class="wrap control"><div id="dots"></div><button id="prev" aria-label="Precedente">←</button><button id="next" aria-label="Successiva">→</button></div>
+<nav id="nav"><a class="menuDemo" href="demo.html">Area demo ↗</a><a class="menuDemo" href="#servizi">Scopri i servizi</a><a href="#servizi">Privati</a><a href="#finanziamenti">Finanziamenti</a><a href="#enterprise">Business</a><a href="#miliardo">Grandi opere</a><a href="#gestione">Horizon Capital</a><a href="#supporto">Aiuto</a></nav>
+<div class="prefs" translate="no"><button type="button" id="theme" aria-label="Tema scuro">◐</button><label class="picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><b id="chosen">IT</b>⌄<select id="language" aria-label="Lingua"></select></label></div><a class="btn" href="demo.html">Area demo <span>↗</span></a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<main>
+<section id="cover" class="wrap">
+ <article class="slide active">
+  <div class="copy">
+   <small><i></i>Anteprima</small>
+   <h1>Il tuo conto.<br><em>A modo tuo.</em></h1>
+   <p>Esplora i movimenti, gestisci la carta e simula un bonifico. Prova il conto digitale con dati di esempio.</p>
+   <div class="actions"><a class="btn" href="demo.html">Prova il conto <span>↗</span></a><a href="#servizi" class="line">Scopri i servizi <span>↓</span></a></div>
+  </div>
+  <a class="showcase" href="#carte"><img class="daylight" fetchpriority="high" src="luce.webp" width="1254" height="1254" alt="Carte Banca Horizon"><img class="moonlight" fetchpriority="low" src="notte.webp" width="1254" height="1254" alt="Carte Banca Horizon"></a>
+ </article>
+ <article class="slide" inert>
+  <div class="copy"><small>Horizon Business</small><h2>La prossima linea produttiva.</h2><p>Studia il fabbisogno di cassa e il capitale necessario per ampliare la tua impresa.</p><a class="btn" href="#business">Esplora Business ↗</a></div>
+  <img src="industria.webp" loading="lazy" alt="Officina di produzione di mobili">
+ </article>
+ <article class="slide" inert>
+  <div class="copy"><small>Grandi operazioni</small><h2>Infrastrutture su larga scala.</h2><p>Costruisci uno scenario di finanziamento superiore a un miliardo di euro.</p><a class="btn" href="#miliardo">Esplora il progetto ↗</a></div>
+  <img src="ponte.webp" loading="lazy" alt="Ponte sul mare">
+ </article>
+ <div class="control"><button id="prev" aria-label="Precedente">‹</button><div id="dots"></div><button id="next" aria-label="Successiva">›</button></div>
 </section>
-<section class="night" id="lancio"><div class="wrap launch"><div><small>Lancio previsto</small><h2>27 ottobre 2027</h2></div>
+<section id="lancio"><div class="wrap launch glass"><img src="visual/data.webp" alt="" width="90" height="60"><div><small>Lancio previsto</small><h2>27 ottobre 2027</h2></div>
 <div role="timer" aria-label="Tempo al lancio" id="timer"></div>
 <a class="btn outline" href="horizon.ics" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-9 2v6m-3-3h6"/></svg>Salva la data</a></div></section>
+<section class="wrap enterprise glass" id="enterprise">
+ <img src="visual/gestionale.webp" width="762" height="506" alt="">
+ <div><small>Horizon Enterprise</small><h2>Servizi già attivi per le imprese</h2>
+ <p>Nell’area aziendale del gestionale Horizon sono già abilitati il canale interno per i pagamenti digitali e i finanziamenti Enterprise.</p>
+ <p><strong>Conto e carta sono operativi solo per le società che aderiscono ai servizi Horizon Enterprise.</strong></p>
+ <a href="#business" class="line">Esplora Business ↗</a></div>
+</section>
 <section id="servizi" class="wrap section"><small>Privati e imprese</small><h2>Da dove vuoi partire?</h2>
 <div class="tiles">
-<a href="#finanziamenti"><img src="casa.webp" alt="" loading="lazy"><b>Mutui e prestiti ↗</b></a>
-<a href="#business"><img src="cassa.webp" alt="" loading="lazy"><b>Business ↗</b></a>
-<a href="#miliardo"><img src="ponte.webp" alt="" loading="lazy"><b>Oltre 1 miliardo ↗</b></a>
-<a href="#gestione"><img src="atrio.webp" alt="" loading="lazy"><b>Horizon Capital ↗</b></a>
+<a href="#conto" class="glass"><img src="visual/conto.webp" width="762" height="506" alt="" loading="lazy"><b>Conto<span aria-hidden="true">↗</span></b></a>
+<a href="#carte" class="glass"><img src="visual/carte.webp" width="762" height="506" alt="" loading="lazy"><b>Carte<span aria-hidden="true">↗</span></b></a>
+<a href="#risparmio" class="glass"><img src="visual/risparmio.webp" width="762" height="506" alt="" loading="lazy"><b>Risparmio<span aria-hidden="true">↗</span></b></a>
+<a href="#finanziamenti" class="glass"><img src="visual/mutui.webp" width="762" height="506" alt="" loading="lazy"><b>Mutui e prestiti<span aria-hidden="true">↗</span></b></a>
+<a href="#business" class="glass"><img src="visual/imprese.webp" width="762" height="506" alt="" loading="lazy"><b>Business<span aria-hidden="true">↗</span></b></a>
+<a href="#miliardo" class="glass"><img src="visual/ponte.webp" width="762" height="506" alt="" loading="lazy"><b>Oltre 1 miliardo<span aria-hidden="true">↗</span></b></a>
+<a href="#gestione" class="glass"><img src="visual/capitale.webp" width="762" height="506" alt="" loading="lazy"><b>Horizon Capital<span aria-hidden="true">↗</span></b></a>
+<a href="#sicurezza" class="glass"><img src="visual/sicurezza.webp" width="762" height="506" alt="" loading="lazy"><b>Sicurezza<span aria-hidden="true">↗</span></b></a>
 </div></section>
 <section id="app" class="wrap section">
-<div class="split"><div><small>Home banking / Anteprima</small><h2>Il conto, ovunque tu sia.</h2><p>Guarda le schermate dal computer o dal telefono. Nella demo puoi esplorare il mese di Giulia, controllare le sue spese e pianificare un viaggio.</p><a class="btn" href="demo.html">Apri l’home banking demo <span>↗</span></a></div>
+<div class="split introDemo"><div><small>Home banking / Anteprima</small><h2>Il conto, ovunque tu sia.</h2><p>Prova il conto di Giulia qui sotto. Puoi programmare un pagamento, cambiare un limite o mettere da parte i soldi per un viaggio.</p><a class="btn" href="demo.html">Apri l’home banking demo <span>↗</span></a></div>
 <img loading="lazy" src="milano.webp" alt="Una donna consulta il telefono sotto i portici di Milano" width="1536" height="1024"></div>
 <div class="tools"><div class="choices" id="views"><button>Riepilogo</button><button>Movimenti</button><button>Carte</button><button>Obiettivi</button><button>Pagamenti</button><button>Analisi</button><button>Agenda</button><button>Documenti</button></div><div class="choices" id="device"><button>Desktop</button><button>Smartphone</button></div></div>
-<small id="galleryLang" hidden>Galleria in italiano</small><div class="gallery"><a id="zoom" href="screens/1366-0.png" target="_blank" rel="noopener"><img id="shot" loading="lazy" src="screens/1366-0.png" alt="Riepilogo del conto dimostrativo"></a></div>
+<div class="gallery">
+  <div class="galleryTop"><span><i></i>Demo · Nessuna operazione reale</span>
+  <a id="openScreen" class="line" href="demo.html" target="_blank" rel="noopener">Area demo ↗</a></div>
+  <iframe id="demo" title="Conto dimostrativo" loading="lazy" src="demo.html?preview=1&amp;v=2710"></iframe>
+</div>
+<div class="stills"><a id="zoom" href="screens/1366-0.png" target="_blank" rel="noopener"><span>Galleria in italiano</span> · <span id="screenName">Riepilogo</span> ↗</a></div>
 </section>
-<section class="wrap section" id="conto"><small>01 / Conto digitale</small><h2>Un mese a colpo d’occhio.</h2>
+<section class="wrap section" id="conto"><small>Conto</small><h2>Un mese a colpo d’occhio.</h2>
 <div class="split"><div><p>Esplora un conto di esempio. Scegli un mese per vedere quanto è entrato, quanto hai speso e quali pagamenti hanno pesato di più.</p>
 <div class="choices" id="months"><button>Agosto</button><button>Settembre</button><button>Ottobre</button></div>
-<div id="summary" aria-live="polite"></div><button class="line" data-info="saldo">Come si legge il saldo? ↗</button></div>
+<div id="cashChart"></div><div id="summary" aria-live="polite"></div><button class="line" data-info="saldo">Come si legge il saldo? ↗</button></div>
 <div class="panel ledger"><div class="row"><b>Movimenti</b><label>Filtra <select id="filter"><option>Tutti</option><option>Entrate</option><option>Uscite</option></select></label></div><div id="rows"></div><div class="row" id="total"></div><sub>Dati inventati · Nessuna operazione reale</sub></div></div></section>
-<section class="soft" id="carte"><div class="wrap section split"><div class="stage"><img class="product" src="italia.webp" alt="Carte Banca Horizon" loading="lazy"><div class="card" id="card"><strong>Banca Horizon</strong><div class="chip"></div><div id="state">•••• &nbsp; 1027</div></div><div class="choices" id="colors"><button>Notte</button><button>Lilla</button><button>Perla</button></div></div>
-<div><small>02 / Carte in anteprima</small><h2>Decidi tu quando usarla.</h2><p>Se non trovi la carta, prova a sospenderla. Se vuoi usarla solo in negozio, disattiva gli acquisti online. Queste impostazioni valgono solo nella demo.</p>
+<section class="soft" id="carte"><div class="wrap section split"><div class="stage glass"><img class="product" src="italia.webp" alt="Carte Banca Horizon" loading="lazy"><div class="card" id="card" aria-hidden="true"><strong>Banca Horizon</strong><div class="chip"></div><div id="state">•••• &nbsp; 1027</div></div><div class="choices" id="colors"><button>Notte</button><button>Lilla</button><button>Perla</button></div></div>
+<div><small>Carte</small><h2>Decidi tu quando usarla.</h2><p>Se non trovi la carta, prova a sospenderla. Se vuoi usarla solo in negozio, disattiva gli acquisti online. Queste impostazioni valgono solo nella demo.</p>
 <label class="row">Carta attiva <input id="enabled" type="checkbox" checked></label>
 <label class="row">Acquisti online <input id="online" type="checkbox" checked></label>
 <label class="row" for="limit">Limite mensile <b id="cap"></b></label><input id="limit" type="range" min="100" max="3000" step="50" value="1200">
 <p id="status" role="status"></p></div></div></section>
-<section class="wrap section" id="risparmio"><small>03 / Simulatore di risparmio</small><h2>Quanto manca al traguardo?</h2>
+<section class="wrap section" id="risparmio"><small>Risparmio</small><h2>Quanto manca al traguardo?</h2>
 <div class="split"><div><p>Parti da un progetto o imposta le tue cifre. Calcola i mesi necessari con versamenti costanti, senza interessi, spese o rendimenti ipotetici.</p>
 <div class="choices" id="goals"><button>Viaggio</button><button>Casa</button><button>Imprevisti</button></div>
-<div id="inputs"></div></div><div class="panel result" aria-live="polite"><div id="ring"><strong id="percent"></strong></div><small id="remaining"></small><h3 id="duration"></h3><div id="last"></div></div></div></section>
-<section id="finanziamenti" class="soft"><div class="wrap section"><small>Finanziamenti / Calcolo indicativo</small><h2>Una rata da valutare.</h2><div class="split"><div><img id="loanArt" loading="lazy" src="casa.webp" alt=""><div class="choices" id="loanType"><button>Mutuo</button><button>Prestito</button><button>Impresa</button></div><p id="loanIntro"></p><div id="loanFields"></div></div><div class="panel ledger" id="quote" aria-live="polite"></div></div>
+<div id="inputs"></div></div><div class="panel result" aria-live="polite"><img id="goalPic" src="lago.webp" loading="lazy" alt=""><div id="ring"><strong id="percent"></strong></div><small id="remaining"></small><h3 id="duration"></h3><div id="last"></div></div></div></section>
+<section id="finanziamenti" class="soft"><div class="wrap section"><small>Finanziamenti</small><h2>Calcola la rata</h2><div class="choices" id="loanType"><button>Mutuo</button><button>Prestito</button><button>Impresa</button></div><div class="split"><div><img id="loanArt" loading="lazy" src="casa.webp" alt=""><p id="loanIntro"></p><div id="loanFields"></div></div><div class="panel ledger offer"><div id="quote" aria-live="polite"></div>
+<div class="choiceRow"><button class="btn" id="compare">Confronta due piani</button><button class="line" id="discard" hidden>Ripristina</button></div>
+<div id="comparison" aria-live="polite"></div></div></div>
 <details><summary>Come leggere questa simulazione</summary><p>Il piano usa rate mensili costanti e un tasso nominale annuo fisso diviso per dodici. Il totale usa le rate prima dell’arrotondamento. Non include imposte, polizze, istruttoria o altre spese e non indica il TAEG. I tassi sono esempi modificabili. La simulazione non è una proposta di credito.</p></details></div></section>
 <section class="wrap section" id="business"><small>Banca Horizon / Business</small><h2>Il capitale dell’impresa.</h2>
 <div class="switcher" id="businessNav"><button>Fidi e liquidità</button><button>Investimenti aziendali</button><button>Cessione di diritti</button><button>Fondi di recupero</button></div>
-<div class="split businessBody"><div><img id="businessPic" src="cassa.webp" alt="" loading="lazy"><h3 id="businessTitle"></h3><p id="businessText"></p></div>
+<div class="split businessBody"><div><img id="businessPic" src="cassa.webp" alt="Il titolare di un bar verifica gli incassi" loading="lazy"><h3 id="businessTitle"></h3><p id="businessText"></p></div>
 <div class="panel soft"><small>Scenario di esempio</small><div id="businessFields"></div><div id="businessResult" aria-live="polite"></div></div></div>
 <details><summary>Quali dati raccogliere prima di chiedere un finanziamento?</summary><p>Parti da bilanci, situazione contabile aggiornata, incassi attesi, scadenze fiscali, elenco dei debiti e garanzie già impegnate. Per un nuovo impianto aggiungi preventivi, tempi di consegna e una stima del margine a regime. Questo sito non raccoglie documenti.</p></details>
 <details><summary>Continuità aziendale e fondi di recupero</summary><p>Se l’impresa rischia l’insolvenza, aggiorna subito il piano di cassa a 13 settimane e rivolgiti a un professionista della crisi d’impresa. Distingui la liquidità necessaria per proseguire l’attività dai debiti da rinegoziare. Valuta con lui la composizione negoziata e le possibili conseguenze per dipendenti, soci e creditori.</p><p>Un fondo di recupero può richiedere nuove garanzie, capitale dei soci o modifiche alla governance. Nessun fondo è sottoscrivibile o disponibile attraverso questa anteprima.</p></details></section>
-<section id="miliardo" class="night"><div class="wide"><img src="ponte.webp" loading="lazy" alt="Ponte strallato sulla costa"><div class="wrap"><small>Finanza strutturata / Grandi operazioni</small><h2>Oltre un miliardo di euro.</h2></div></div><div class="wrap section split">
+<section id="miliardo"><div class="wide"><img src="ponte.webp" loading="lazy" alt="Ponte strallato sulla costa"><div class="wrap"><small>Finanza strutturata / Grandi operazioni</small><h2>Oltre un miliardo di euro.</h2></div></div><div class="wrap section split">
 <div><h3>Come si finanzia una grande opera?</h3><p>In un prestito in pool più finanziatori condividono l’esposizione. Nel project finance il rimborso dipende in larga parte dai flussi generati dal progetto. Modifica i dati per studiare la copertura del debito.</p>
 <details><summary>01 · Sviluppo e autorizzazioni</summary><p>Identifica promotori, società di progetto, permessi, contratti di costruzione, tempi e rischi ambientali. Stima i costi per fase e una riserva per gli imprevisti.</p></details>
 <details><summary>02 · Capitale e debito</summary><p>Confronta mezzi propri, finanziamenti senior e debito subordinato. Le diverse priorità di rimborso cambiano il rischio per ogni partecipante.</p></details>
 <details><summary>03 · Prove di tenuta</summary><p>Verifica l’effetto di ritardi, minori ricavi, aumenti dei costi e rialzi dei tassi. Un rapporto di copertura sotto 1 indica flussi insufficienti per la rata prevista.</p></details></div>
 <div class="panel"><small>Esempio · milioni di euro</small><div id="bigFields"></div><div id="bigResult" aria-live="polite"></div><sub>Scenario teorico. Nessuna disponibilità di fondi o delibera di credito.</sub></div></div></section>
-<section class="night" id="gestione"><div class="wrap section"><small>Il gruppo / Gestione del conto</small><div class="split"><div><h2>Horizon Capital Found</h2><img loading="lazy" src="atrio.webp" alt="Dettaglio architettonico di un atrio"></div><div><p>Banca Horizon è un progetto di Horizon Capital Found, il fondo finanziario di SBrotto Holding a cui fanno riferimento anche Horizon Italia e Horizon Europe. Il progetto prevede che il fondo gestisca il conto.</p><p>Il sito è in anteprima. Non è possibile aprire conti, versare fondi o acquistare prodotti finanziari. Prima di aderire, verifica chi offre il servizio, le autorizzazioni e le tutele nei documenti ufficiali.</p><button class="line" data-info="trasparenza">Documenti e condizioni ↗</button></div></div>
+<section class="soft" id="gestione"><div class="wrap section"><small>Il gruppo / Gestione del conto</small><div class="split"><div><h2>Horizon Capital Found</h2><img loading="lazy" src="atrio.webp" alt="Dettaglio architettonico di un atrio"></div><div><p>Banca Horizon è un progetto di Horizon Capital Found, il fondo finanziario di SBrotto Holding a cui fanno riferimento anche Horizon Italia e Horizon Europe. Il progetto prevede che il fondo gestisca il conto.</p><p>Il sito è in anteprima. Non è possibile aprire conti, versare fondi o acquistare prodotti finanziari. Prima di aderire, verifica chi offre il servizio, le autorizzazioni e le tutele nei documenti ufficiali.</p><button class="line" data-info="trasparenza">Documenti e condizioni ↗</button></div></div>
 <div class="pillars"><article><h3>Gestione</h3><p>Il progetto attribuisce al fondo finanziario Horizon Capital Found la gestione del conto. L’identità del soggetto che deterrà le somme e i termini del mandato restano da documentare.</p></article><article><h3>Rischio</h3><p>Un conto e una quota di un fondo hanno rischi diversi. Prima di scegliere, verifica il diritto al rimborso, i tempi di uscita e le eventuali perdite sul capitale.</p></article><article><h3>Trasparenza</h3><p>Per valutare una proposta servono il nome legale dell’intermediario, gli estremi di autorizzazione, le condizioni, le tutele e la procedura di reclamo.</p></article></div></div></section>
-<section class="wrap section" id="sicurezza"><small>05 / Sicurezza</small><h2>Prima di confermare, controlla.</h2>
-<div class="guides"><button data-info="sms"><b>01</b><h3>Un SMS urgente</h3>Come riconoscere un link sospetto<span>↗</span></button>
-<button data-info="telefono"><b>02</b><h3>Una chiamata inattesa</h3>Come verificare chi ti sta chiamando<span>↗</span></button>
-<button data-info="carta"><b>03</b><h3>Una spesa sconosciuta</h3>Come intervenire e a chi rivolgersi<span>↗</span></button></div>
-<div class="quiz"><small>Prova pratica</small><h3>Ti chiedono di trasferire i soldi su un “conto sicuro”. Cosa fai?</h3><button>Chiedo il numero di pratica</button><button>Riaggancio e contatto la banca</button><button>Invio un piccolo importo</button><p role="status" id="answer"></p></div></section>
-<section class="soft" id="supporto"><div class="wrap section split"><div><small>06 / Centro assistenza</small><h2>Domande frequenti</h2><input id="search" type="search" placeholder="Cerca tra le domande" aria-label="Cerca nelle domande e risposte"></div><div id="faq"></div></div></section>
-</main><footer class="night"><div class="wrap"><div class="bar"><a class="brand" href="#inizio"><img src="horizon.webp" alt="" width="34">Banca Horizon</a><button data-info="privacy">Privacy</button><button data-info="trasparenza">Trasparenza</button><a href="#inizio">Torna su ↑</a></div><p class="corp"><a href="https://sbrotto-holding.it/" rel="noopener">SBrotto Holding</a> · <span>P. IVA</span> <b translate="no">R 159 1043</b><br>Horizon Capital Found · <a href="https://sb-horizon.it/">Horizon Italia</a> · <a href="https://sb-horizon.eu/">Horizon Europe</a></p><p>Banca Horizon è il nome del progetto in anteprima. Le immagini delle carte e gli esempi hanno scopo illustrativo. Nessuna offerta al pubblico di servizi bancari o finanziari.</p></div><sub id="autoNote" hidden>Traduzione automatica</sub></footer>
+<section class="wrap section" id="sicurezza"><small>Sicurezza</small><h2>Prima di confermare, controlla.</h2>
+<div class="guides"><button class="glass" data-info="sms"><img width="762" height="506" src="visual/sms.webp" alt="" loading="lazy"><b>01</b><h3>Un SMS urgente</h3>Come riconoscere un link sospetto<span>↗</span></button>
+<button class="glass" data-info="telefono"><img width="762" height="506" src="visual/telefono.webp" alt="" loading="lazy"><b>02</b><h3>Una chiamata inattesa</h3>Come verificare chi ti sta chiamando<span>↗</span></button>
+<button class="glass" data-info="carta"><img width="762" height="506" src="visual/verifica.webp" alt="" loading="lazy"><b>03</b><h3>Una spesa sconosciuta</h3>Come intervenire e a chi rivolgersi<span>↗</span></button></div>
+<div class="quiz glass"><small>Prova pratica</small><h3>Ti chiedono di trasferire i soldi su un “conto sicuro”. Cosa fai?</h3><button>Chiedo il numero di pratica</button><button>Riaggancio e contatto la banca</button><button>Invio un piccolo importo</button><p role="status" id="answer"></p></div></section>
+<section class="soft" id="supporto"><div class="wrap section split"><div><small>Aiuto</small><h2>Domande frequenti</h2><img class="helpArt" src="visual/aiuto.webp" width="762" height="506" alt="" loading="lazy"><input id="search" type="search" placeholder="Cerca tra le domande" aria-label="Cerca nelle domande e risposte"></div><div id="faq"></div></div></section>
+</main><footer><div class="wrap"><div class="bar"><a class="brand" href="#inizio"><img src="horizon.webp" alt="" width="34">Banca Horizon</a><button data-info="privacy">Privacy</button><button data-info="trasparenza">Trasparenza</button><a href="#inizio">Torna su ↑</a></div><div class="footNav">
+<a href="#app">Home banking</a><a href="#conto">Conto</a><a href="#carte">Carte</a><a href="#risparmio">Risparmio</a><a href="#enterprise">Horizon Enterprise</a><a href="#business">Business</a><a href="#sicurezza">Sicurezza</a><a href="#supporto">Aiuto</a></div><p class="corp"><a href="https://sbrotto-holding.it/" rel="noopener">SBrotto Holding</a> · <span>P. IVA</span> <b translate="no">R 159 1043</b><br>Horizon Capital Found · <a href="https://sb-horizon.it/">Horizon Italia</a> · <a href="https://sb-horizon.eu/">Horizon Europe</a></p><p>Banca Horizon è il nome del progetto in anteprima. Le immagini delle carte e gli esempi hanno scopo illustrativo. Nessuna offerta al pubblico di servizi bancari o finanziari.</p></div><sub class="wrap" id="autoNote" hidden>Traduzione automatica</sub></footer>
 <dialog aria-labelledby="title"><form method="dialog"><button class="btn" aria-label="Chiudi">×</button></form><h3 id="title"></h3><div id="body"></div></dialog>
 </body></html>

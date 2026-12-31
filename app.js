@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), money=n=>n.toLocaleString(window.bankLocal
 const deadline=Date.parse('2027-10-27T00:00:00+02:00')
 function tick(){
  let t=Math.ceil((deadline-Date.now())/1000)
- if(t<=0){$('#timer').textContent='Data prevista raggiunta';$('.outline').remove();return}
+ if(t<=0){$('#timer').textContent='Data prevista raggiunta';$('.outline')?.remove();return}
  $('#timer').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map((n,i)=>'<div><b>'+String(n).padStart(2,'0')+'</b>'+['Giorni','Ore','Minuti','Secondi'][i]+'</div>').join('')
  setTimeout(tick,1000)
 }
@@ -22,6 +22,10 @@ let month
 function ledger(){
  const a=entries[month],filter=$('#filter').selectedIndex
  const balance=1750+sum(entries.slice(0,month+1).flat())
+ $('#cashChart').innerHTML=entries.map((values,i)=>{
+ const v=1750+sum(entries.slice(0,i+1).flat())
+ return '<button aria-pressed="'+(month===i)+'" data-month="'+i+'"><b>'+money(v)+'</b><span style="height:'+Math.round(v/37)+'px"></span>'+['Agosto','Settembre','Ottobre'][i]+'</button>'
+ }).join('')
  $('#summary').innerHTML='<small>Saldo a fine mese</small><h3>'+money(balance)+'</h3>Entrate '+money(a[0])+' · Uscite '+money(-sum(a.slice(1)))
  const shown=a.filter(n=>!filter||(filter===1)===(n>0))
  $('#rows').innerHTML=shown.map(n=>'<div class="row">'+titles[a.indexOf(n)]+'<b class="'+(n>0?'plus':'')+'">'+(n>0?'+':'')+money(n)+'</b></div>').join('')
@@ -29,12 +33,16 @@ function ledger(){
 }
 choice('#months',i=>{month=i;ledger()},2)
 $('#filter').onchange=ledger
+$('#cashChart').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b)$('#months').children[+b.dataset.month].click()
+}
 choice('#colors',i=>{const style=$('#card').style;style.background=['','linear-gradient(140deg,#e1d7fe,#aa92dc)','linear-gradient(130deg,#fff,#bfc7da)'][i];style.color=i?'#171834':'white'})
 function card(){
  const on=$('#enabled').checked
  $('#limit').disabled=$('#online').disabled=!on
  $('#cap').textContent=money(+$('#limit').value)
- $('#card').style.opacity=on?1:.55
+ $('#card').classList.toggle('blocked',!on);$('#online').setAttribute('aria-disabled',!on); $('.stage').classList.toggle('suspended',!on)
  $('#state').textContent=on?'••••   1027':'Sospesa'
  $('#status').textContent=on?($('#online').checked?'Acquisti in negozio e online abilitati.':'Solo acquisti in negozio.'):'Tutti gli acquisti sono sospesi.'
 }
@@ -51,7 +59,7 @@ function calc(){
  $('#duration').textContent=valid?(n?n+(n===1?' mese':' mesi'):'Obiettivo raggiunto'):'Usa euro interi'
  $('#last').textContent=valid?(n?'Ultimo versamento di '+money(rest-(n-1)*pay):'Hai già la somma necessaria.'):'Obiettivo e rata devono essere positivi. Massimo 10 milioni per campo.'
 }
-choice('#goals',i=>{inputs.forEach((x,j)=>x.value=goals[i][j]);calc()})
+choice('#goals',i=>{$('#goalPic').src=window.photo(['lago','casa','visual/risparmio'][i]);inputs.forEach((x,j)=>x.value=goals[i][j]);calc()})
 $('#inputs').oninput=calc
 const topics={
  saldo:['Saldo e movimenti','Il saldo iniziale di agosto è di 1.750 €. Al saldo iniziale aggiungiamo le entrate e sottraiamo le uscite. Il risultato diventa il saldo iniziale del mese successivo.','Il filtro aggiorna il totale della selezione. Il saldo di fine mese considera sempre tutti i movimenti. Nella demo non ci sono pagamenti in attesa.'],
@@ -81,18 +89,30 @@ function search(){
  $('#faq').innerHTML=questions.filter(q=>q.map(window.tr).join(' ').toLowerCase().includes($('#search').value.toLowerCase().trim())).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')||'Nessun risultato. Prova con “conto” o “carta”.'
 }
 $('#search').oninput=search;search()
-let screenIndex=0,phone=matchMedia('(max-width:760px)').matches
-function gallery(){
- const img=$('#shot')
- img.src=$('#zoom').href='screens/'+(phone?390:1366)+'-'+screenIndex+'.png'
- img.alt=['Riepilogo','Movimenti','Carte','Obiettivi','Pagamenti','Analisi','Agenda','Documenti'][screenIndex]+' · demo '+(phone?'smartphone':'desktop')+' · apri immagine'
- img.classList.toggle('phone',phone)
- $('.gallery').scrollTop=0
+let screenIndex=0,phone=matchMedia('(max-width:800px)').matches
+const viewport=$('#demo')
+const sampleNames=[...document.querySelectorAll('#views button')].map(b=>b.textContent)
+const targetOrigin=location.protocol==='file:'?'*':location.origin
+function gallery(sync=true){
+ $('#zoom').href='screens/'+(phone?390:1366)+'-'+screenIndex+'.png'
+ $('#screenName').textContent=sampleNames[screenIndex]
+ $('#openScreen').href='demo.html?screen='+screenIndex
+ viewport.classList.toggle('phone',phone)
+ if(sync)viewport.contentWindow?.postMessage({hb:true,screen:screenIndex},targetOrigin)
 }
 choice('#views',i=>{screenIndex=i;gallery()})
-choice('#device',i=>{phone=!!i;gallery()},Number(phone))
+choice('#device',i=>{phone=!!i;gallery(false)},Number(phone))
+window.addEventListener('message',e=>{
+ if(e.source!==viewport.contentWindow||!e.data?.hb||(targetOrigin!=='*'&&e.origin!==targetOrigin))return
+ if(e.data.ready)return gallery()
+ const i=e.data.screen
+ if(!Number.isInteger(i)||i<0||i>=sampleNames.length)return
+ screenIndex=i
+ Array.from($('#views').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ gallery(false)
+})
 const slides=[...document.querySelectorAll('.slide')]
-$('#dots').innerHTML=['Privati','Business','Grandi opere'].map(x=>'<button>'+x+'</button>').join('')
+$('#dots').innerHTML=['Privati','Business','Grandi opere'].map(x=>'<button aria-label="'+x+'"></button>').join('')
 let slide=0
 choice('#dots',i=>{slide=i;slides.forEach((s,j)=>{s.inert=j!==i;s.classList.toggle('active',i===j)})})
 $('#next').onclick=()=>$('#dots').children[(slide+1)%3].click()
@@ -101,18 +121,55 @@ let startX
 $('#cover').ontouchstart=e=>startX=e.touches[0].clientX
 $('#cover').ontouchend=e=>{const x=e.changedTouches[0].clientX-startX;if(Math.abs(x)>75)$(x<0?'#next':'#prev').click()}
 const detail=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
+let savedQuote=null,currentQuote=null
+const amountRatio=(part,total)=>Number.isFinite(part/total)?Math.min(100,Math.max(0,100*part/total)):0
+function compare(){
+ const prev=savedQuote,q=currentQuote
+ $('#discard').hidden=!prev
+ $('#compare').hidden=!!prev
+ $('#compare').disabled=!q
+ const box=$('#comparison')
+ if(!prev||!q){box.replaceChildren();return}
+ const row=(label,x,y)=>'<div class="compareGrid"><span>'+label+'</span><b>'+x+'</b><b>'+y+'</b></div>'
+ box.innerHTML='<small>Confronta due piani</small><p>Modifica durata, capitale o tasso per confrontare il secondo piano con il primo.</p>'+
+ row('','A','B')+row('Capitale (€)',money(prev.p),money(q.p))+row('Numero rate',prev.n,q.n)+
+ row('TAN ipotetico (%)',pct(prev.t),pct(q.t))+row('Rata',money(prev.pmt),money(q.pmt))+
+ row('Interessi complessivi',money(prev.interest),money(q.interest))+row('Totale rimborsato',money(prev.total),money(q.total))+
+ detail('Variazione · B − A',money(q.pmt-prev.pmt))
+}
+$('#compare').onclick=()=>{savedQuote=currentQuote;compare()}
+$('#discard').onclick=()=>{savedQuote=null;compare()}
+function debtChart(cash){
+ const max=Math.max(0,...cash),min=Math.min(0,...cash),r=max-min||1
+ const bars=cash.map((v,i)=>'<button data-week="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Settimana '+(i+1)+' · '+money(v)+'"><span class="'+(v<0?'down':'')+'" style="top:'+(max-Math.max(0,v))*106/r+'px;height:'+Math.max(2,106*Math.abs(v)/r)+'px"></span><b>'+(i+1)+'</b></button>').join('')
+ return '<div class="timeline">'+bars+'</div><div id="weekValue">'+detail('Settimana 1',money(cash[0]))+'</div>'
+}
+let cashPlan=[]
+$('#businessResult').onclick=e=>{
+ const b=e.target.closest('button[data-week]')
+ if(!b)return
+ const i=+b.dataset.week
+ document.querySelectorAll('[data-week]').forEach(x=>x.setAttribute('aria-pressed',b===x))
+ $('#weekValue').innerHTML=detail('Settimana '+(i+1),money(cashPlan[i]))
+}
+const pct=n=>n.toLocaleString(bankLocale(),{maximumFractionDigits:3})+'%'
+const factor=n=>n.toLocaleString(bankLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+'×'
+
 function fields(el,out,labels,defaults,calculate){
  const box=$(el),target=$(out)
  box.classList.add('fields')
  box.innerHTML=labels.map((n,i)=>`<label>${n}<input type="number" step="any" min="0" max="10000000000" required value="${defaults[i]}"></label>`).join('')
  function update(){
  const inputs=[...box.querySelectorAll('input')]
+ if(out==='#quote')currentQuote=null
  target.innerHTML=inputs.every(x=>x.validity.valid)&&calculate(...inputs.map(x=>+x.value))||'<p>Verifica gli importi e i limiti indicati.</p>'
+ if(out==='#quote')compare()
  }
  box.oninput=update;update()
 }
 choice('#loanType',i=>{
- $('#loanArt').src=window.photo(['casa','milano','industria'][i])
+ savedQuote=null
+ $('#loanArt').alt=['Mutuo','Prestiti personali','Officina di produzione di mobili'][i];$('#loanArt').src=window.photo(['casa','prestito','industria'][i])
  $('#loanIntro').textContent=['Per l’acquisto di casa, sottrai l’anticipo dal prezzo e inserisci la quota da finanziare.','Per una spesa personale, confronta l’effetto della durata sulla rata e sugli interessi.','Per un nuovo impianto, confronta le rate con il margine aggiuntivo atteso.'][i]
  fields('#loanFields','#quote',['Capitale (€)','Durata in anni (1–40)','TAN ipotetico (%)'],[[180000,25,3.5],[15000,5,6],[350000,8,4.5]][i],(p,y,t)=>{
  if(!p||!Number.isInteger(y)||!y||y>40||t>100)return ''
@@ -123,7 +180,8 @@ choice('#loanType',i=>{
  for(let k=0;k<12;k++){interest+=debt*rate;debt+=debt*rate-pmt}
  table+=detail('Anno '+a,money(Math.max(0,debt)))
  }
- return '<small>Rata mensile indicativa</small><h2>'+money(pmt)+'</h2>'+detail('Numero rate',n)+detail('Interessi complessivi',money(Math.max(0,pmt*n-p)))+detail('Totale rimborsato',money(pmt*n))+'<details><summary>Debito residuo anno per anno</summary>'+table+'</details>'
+ currentQuote={p,n,t,pmt,total:pmt*n,interest:Math.max(0,pmt*n-p)}
+ return '<small>Rata mensile indicativa</small><h2>'+money(pmt)+'</h2><div class="loanStrip" aria-hidden="true"><div style="width:'+amountRatio(p,pmt*n)+'%"></div></div>'+detail('Numero rate',n)+detail('Interessi complessivi',money(Math.max(0,pmt*n-p)))+detail('Totale rimborsato',money(pmt*n))+'<details><summary>Debito residuo anno per anno</summary>'+table+'</details>'
  })
 })
 const business=[
@@ -132,19 +190,32 @@ const business=[
  ['diritti','Cessione di diritti aziendali','Crediti commerciali, marchi e royalties hanno regole diverse. Verifica titolarità, vincoli alla cessione, durata e chi sopporta il mancato pagamento. L’esempio riguarda solo l’anticipo su crediti commerciali.',['Crediti nominali (€)','Quota anticipata (%)','Costi stimati (€)'],[240000,80,3600],(v,q,c)=>!v||q>100||c>v*q/100?'':detail('Anticipo netto',money(v*q/100-c))+detail('Quota non anticipata',money(v*(1-q/100)))],
  ['manager','Risanamento e continuità','Se la liquidità è a rischio, stima il fabbisogno su tredici settimane. L’esempio assume flussi settimanali costanti e una scadenza straordinaria alla quarta settimana. Non presume l’intervento di un fondo.',['Liquidità iniziale (€)','Incassi settimanali (€)','Uscite settimanali (€)','Scadenza extra (€)'],[120000,38000,45000,50000],(c,e,u,x)=>{
  const cash=Array.from({length:13},(_,j)=>c+(j+1)*(e-u)-(j>=3?x:0)),first=cash.findIndex(v=>v<0)
- return detail('Prima settimana in rosso',first<0?'Nessuna':first+1)+detail('Deficit massimo',money(Math.max(0,-Math.min(...cash))))+'<details><summary>Piano a 13 settimane</summary>'+cash.map((v,j)=>detail('Settimana '+(j+1),money(v))).join('')+'</details>'
+ cashPlan=cash
+ return debtChart(cash)+detail('Prima settimana in rosso',first<0?'Nessuna':first+1)+detail('Deficit massimo',money(Math.max(0,-Math.min(...cash))))+'<details><summary>Piano a 13 settimane</summary>'+cash.map((v,j)=>detail('Settimana '+(j+1),money(v))).join('')+'</details>'
  }]
 ]
 choice('#businessNav',i=>{
  const [image,title,text,labels,defaults,fn]=business[i]
- $('#businessTitle').textContent=title;$('#businessText').textContent=text;$('#businessPic').src=window.photo(image)
+ $('#businessTitle').textContent=title;$('#businessText').textContent=text;$('#businessPic').src=window.photo(image);$('#businessPic').alt=['Il titolare di un bar verifica gli incassi','Officina di produzione di mobili','Contratti aziendali','Riunione aziendale'][i]
  fields('#businessFields','#businessResult',labels,defaults,fn)
 })
 fields('#bigFields','#bigResult',['Debito richiesto (> 1.000)','Mezzi propri','Cassa annua per il debito','Rimborso annuo con interessi'],[1400,600,165,125],(d,e,f,r)=>{
  if(d<=1000)return '<p>La scheda è riservata a debiti superiori a 1.000 milioni di euro.</p>'
  if(!r)return ''
- return detail('Costo totale',money((d+e)*1000000))+detail('Quota di debito',(100*d/(d+e)).toFixed(1)+'%')+detail('Copertura annua (DSCR)',(f/r).toFixed(2)+'×')+detail('Con cassa ridotta del 20%',(.8*f/r).toFixed(2)+'×')
+ return detail('Costo totale',money((d+e)*1000000))+detail('Quota di debito',pct(100*d/(d+e)))+detail('Copertura annua (DSCR)',factor(f/r))+detail('Con cassa ridotta del 20%',factor(.8*f/r))
+})
+addEventListener('banklanguage',()=>{
+ ledger();card();calc();search()
+ for(const box of document.querySelectorAll('.fields'))box.oninput()
+})
+document.addEventListener('click',e=>{
+ if(!e.target.closest('header')&&$('#nav').classList.contains('open'))menu(false)
+ const quiz=e.target.closest('.quiz button')
+ if(quiz)document.querySelectorAll('.quiz button').forEach(b=>b.setAttribute('aria-pressed',b===quiz))
 })
 const observer=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){e.target.classList.add('appeared');observer.unobserve(e.target)}}))
 document.querySelectorAll('.section h2,.tiles a,.guides button,.pillars article,.wide img,.stage').forEach(x=>observer.observe(x))
-document.querySelector('#colors').addEventListener('click',()=>document.querySelector('.stage').classList.add('changed'))
+document.querySelector('#colors').addEventListener('click',()=>{
+ document.querySelector('.stage').classList.add('changed')
+ $('#card').removeAttribute('aria-hidden')
+})
