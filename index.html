@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Horizon Bank · Anteprima del conto digitale</title>
+<meta name="description" content="Scopri in anteprima il progetto Horizon Bank, con gestione del conto affidata a HorizonInvest. Lancio previsto il 27 ottobre 2027.">
+<link rel="icon" href="mark.svg"><link rel="preload" href="dm.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body id="inizio">
+<header><div class="wrap bar"><a class="brand" href="#inizio"><img src="mark.svg" width="36" height="32" alt="">Horizon Bank</a>
+<nav id="nav"><a href="#app">Home banking</a><a href="#conto">Conto</a><a href="#carte">Carte</a><a href="#risparmio">Risparmio</a><a href="#sicurezza">Sicurezza</a><a href="#supporto">Aiuto</a></nav>
+<a class="btn" href="#lancio">Data di lancio <span>↗</span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<main>
+<section class="hero"><img class="art" src="cards.png" alt="Concept delle carte Horizon Bank in titanio scuro e lilla satinato" fetchpriority="high"><div class="wrap"><div class="intro">
+<small><i></i> Anteprima del conto digitale</small>
+<h1>Il tuo denaro,<br><em>in prospettiva.</em></h1>
+<p>Quanto puoi spendere oggi senza rinunciare ai progetti di domani? Prova a organizzare spese, carte e risparmi con Horizon Bank.</p>
+<div class="actions"><a class="btn violet" href="demo.html">Esplora la demo <span>↗</span></a><a class="line" href="#gestione">Chi gestisce il conto?</a></div>
+</div></div></section>
+<section class="night" id="lancio"><div class="wrap launch"><div><small>Lancio previsto</small><h2>27 ottobre 2027</h2></div>
+<div role="timer" aria-label="Tempo al lancio" id="timer"></div>
+<a class="btn outline" href="horizon.ics" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-9 2v6m-3-3h6"/></svg>Salva la data</a></div></section>
+<section id="app" class="wrap section">
+<div class="split"><div><small>Home banking / Anteprima</small><h2>Il conto, ovunque tu sia.</h2><p>Guarda le schermate dal computer o dal telefono. Nella demo puoi esplorare il mese di Giulia, controllare le sue spese e pianificare un viaggio.</p><a class="btn" href="demo.html">Apri l’home banking demo <span>↗</span></a></div>
+<img loading="lazy" src="milano.png" alt="Una donna consulta il telefono sotto i portici di Milano" width="1536" height="1024"></div>
+<div class="tools"><div class="choices" id="views"><button>Riepilogo</button><button>Movimenti</button><button>Carte</button><button>Obiettivi</button></div><div class="choices" id="device"><button>Desktop</button><button>Smartphone</button></div></div>
+<div class="gallery"><a id="zoom" href="screens/1366-0.png" target="_blank" rel="noopener"><img id="shot" loading="lazy" src="screens/1366-0.png" alt="Riepilogo del conto dimostrativo"></a></div>
+</section>
+<section class="wrap section" id="conto"><small>01 / Conto digitale</small><h2>Un mese a colpo d’occhio.</h2>
+<div class="split"><div><p>Esplora un conto di esempio. Scegli un mese per vedere quanto è entrato, quanto hai speso e quali pagamenti hanno pesato di più.</p>
+<div class="choices" id="months"><button>Agosto</button><button>Settembre</button><button>Ottobre</button></div>
+<div id="summary" aria-live="polite"></div><button class="line" data-info="saldo">Come si legge il saldo? ↗</button></div>
+<div class="panel ledger"><div class="row"><b>Movimenti</b><label>Filtra <select id="filter"><option>Tutti</option><option>Entrate</option><option>Uscite</option></select></label></div><div id="rows"></div><div class="row" id="total"></div><sub>Dati inventati · Nessuna operazione reale</sub></div></div></section>
+<section class="soft" id="carte"><div class="wrap section split"><div class="stage"><div class="card" id="card"><strong>Horizon Bank</strong><div class="chip"></div><div id="state">•••• &nbsp; 1027</div></div><div class="choices" id="colors"><button>Notte</button><button>Lilla</button><button>Perla</button></div></div>
+<div><small>02 / Carte in anteprima</small><h2>Decidi tu quando usarla.</h2><p>Se non trovi la carta, prova a sospenderla. Se vuoi usarla solo in negozio, disattiva gli acquisti online. Queste impostazioni valgono solo nella demo.</p>
+<label class="row">Carta attiva <input id="enabled" type="checkbox" checked></label>
+<label class="row">Acquisti online <input id="online" type="checkbox" checked></label>
+<label class="row" for="limit">Limite mensile <b id="cap"></b></label><input id="limit" type="range" min="100" max="3000" step="50" value="1200">
+<p id="status" role="status"></p></div></div></section>
+<section class="wrap section" id="risparmio"><small>03 / Simulatore di risparmio</small><h2>Quanto manca al traguardo?</h2>
+<div class="split"><div><p>Parti da un progetto o imposta le tue cifre. Calcola i mesi necessari con versamenti costanti, senza interessi, spese o rendimenti ipotetici.</p>
+<div class="choices" id="goals"><button>Viaggio</button><button>Casa</button><button>Imprevisti</button></div>
+<div id="inputs"></div></div><div class="panel result" aria-live="polite"><div id="ring"><strong id="percent"></strong></div><small id="remaining"></small><h3 id="duration"></h3><div id="last"></div></div></div></section>
+<section class="night"><div class="wrap section" id="gestione"><small>04 / HorizonInvest</small><div class="split"><h2>Chi gestisce<br>il conto?</h2><div><p>Il progetto Horizon Bank prevede che il fondo finanziario <b>HorizonInvest</b> gestisca il conto. Qui puoi esplorare il funzionamento previsto con dati di esempio.</p><p>Il sito è in anteprima. Non è possibile aprire conti, versare fondi o acquistare prodotti finanziari. Prima di aderire, verifica chi offre il servizio, le autorizzazioni e le tutele nei documenti ufficiali.</p><button class="line" data-info="trasparenza">Documenti e condizioni ↗</button></div></div></div></section>
+<section class="wrap section" id="sicurezza"><small>05 / Sicurezza</small><h2>Prima di confermare, controlla.</h2>
+<div class="guides"><button data-info="sms"><b>01</b><h3>Un SMS urgente</h3>Come riconoscere un link sospetto<span>↗</span></button>
+<button data-info="telefono"><b>02</b><h3>Una chiamata inattesa</h3>Come verificare chi ti sta chiamando<span>↗</span></button>
+<button data-info="carta"><b>03</b><h3>Una spesa sconosciuta</h3>Come intervenire e a chi rivolgersi<span>↗</span></button></div>
+<div class="quiz"><small>Prova pratica</small><h3>Ti chiedono di trasferire i soldi su un “conto sicuro”. Cosa fai?</h3><button>Chiedo il numero di pratica</button><button>Riaggancio e contatto la banca</button><button>Invio un piccolo importo</button><p role="status" id="answer"></p></div></section>
+<section class="soft" id="supporto"><div class="wrap section split"><div><small>06 / Centro assistenza</small><h2>Domande frequenti</h2><input id="search" type="search" placeholder="Cerca tra le domande" aria-label="Cerca nelle domande e risposte"></div><div id="faq"></div></div></section>
+</main><footer class="night"><div class="wrap"><div class="bar"><a class="brand" href="#inizio"><img src="mark.svg" alt="" width="34">Horizon Bank</a><button data-info="privacy">Privacy</button><button data-info="trasparenza">Trasparenza</button><a href="#inizio">Torna su ↑</a></div><p>Horizon Bank è il nome del progetto in anteprima. Le immagini delle carte e gli esempi hanno scopo illustrativo. Nessuna offerta al pubblico di servizi bancari o finanziari.</p></div></footer>
+<dialog aria-labelledby="title"><form method="dialog"><button class="btn" aria-label="Chiudi">×</button></form><h3 id="title"></h3><div id="body"></div></dialog>
+</body></html>
